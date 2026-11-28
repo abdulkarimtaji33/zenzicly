@@ -8,3 +8,5 @@ dist/
 /media/
 .dbpass.local
 seed-credentials.local.txt
+*.err
+*.local
