@@ -32,7 +32,7 @@ export function useCapability() {
 function gmstDeg(jdUt: number) { return (((280.46061837 + 360.98564736629 * (jdUt - 2451545.0)) % 360) + 360) % 360; }
 const jdOf = (d: Date) => d.getTime() / 86400000 + 2440587.5;
 
-function Stars({ count = 3600 }: { count?: number }) {
+function Stars({ count = 6500 }: { count?: number }) {
   const mat = useRef<THREE.ShaderMaterial>(null);
   const geo = useMemo(() => {
     let s = 7;
@@ -46,7 +46,7 @@ function Stars({ count = 3600 }: { count?: number }) {
       else { const u = rnd() * 2 - 1, a = rnd() * 6.283, q = Math.sqrt(1 - u * u); v = new THREE.Vector3(q * Math.cos(a), u, q * Math.sin(a)); }
       pos.set([v.x * 60, v.y * 60, v.z * 60], i * 3);
       const bright = Math.pow(rnd(), 6);
-      size[i] = 1.1 + bright * 5.5; ph[i] = rnd() * 6.28;
+      size[i] = 2.2 + bright * 9; ph[i] = rnd() * 6.28;
       const warm = rnd();
       col.set(warm > 0.7 ? [1, 0.88, 0.7] : warm > 0.35 ? [0.82, 0.88, 1] : [1, 1, 1], i * 3);
     }
@@ -78,7 +78,7 @@ function glowTexture() {
 }
 
 function Ecliptic() {
-  const ring = useMemo(() => new THREE.BufferGeometry().setFromPoints(Array.from({ length: 181 }, (_, i) => new THREE.Vector3(...ecl(i * 2)))), []);
+  const ring = useMemo(() => new THREE.TubeGeometry(new THREE.CatmullRomCurve3(Array.from({ length: 120 }, (_, i) => new THREE.Vector3(...ecl(i * 3))), true), 240, 0.06, 6, true), []);
   const ticks = useMemo(() => {
     const p: number[] = [];
     for (let i = 0; i < 27; i++) { const a = ecl((i * 360) / 27, R), b = ecl((i * 360) / 27, R * 1.025); p.push(...a, ...b); }
@@ -87,7 +87,7 @@ function Ecliptic() {
   }, []);
   return (
     <group>
-      <line><primitive object={ring} attach="geometry" /><lineBasicMaterial color="#e9b65c" transparent opacity={0.4} /></line>
+      <mesh geometry={ring}><meshBasicMaterial color="#e9b65c" transparent opacity={0.55} /></mesh>
       <lineSegments geometry={ticks}><lineBasicMaterial color="#e9b65c" transparent opacity={0.55} /></lineSegments>
       {SIGNS.map((s, i) => (
         <Html key={s} position={ecl(i * 30 + 15, R * 1.1)} center style={{ pointerEvents: 'none' }} zIndexRange={[5, 0]}>
@@ -119,7 +119,7 @@ function Rig({ planets, hours, baseTime, lat, lon, onHover, hover }: { planets: 
   const sky = useRef<THREE.Group>(null);
   const obs = useRef<THREE.Group>(null);
   const { camera, gl } = useThree();
-  const look = useRef({ yaw: Math.PI, pitch: 0.42, ty: Math.PI, tp: 0.42, drag: false, lx: 0, ly: 0 });
+  const look = useRef({ yaw: Math.PI, pitch: 0.8, ty: Math.PI, tp: 0.8, drag: false, lx: 0, ly: 0 });
   useEffect(() => {
     const el = gl.domElement; const L = look.current;
     const down = (e: PointerEvent) => { L.drag = true; L.lx = e.clientX; L.ly = e.clientY; };
@@ -158,7 +158,7 @@ export default function LivingSky({ planets, hours = 0, time, lat, lon, height =
   return (
     <div style={{ height, width: '100%', position: 'relative', touchAction: 'pan-y' }} role="img"
       aria-label={`Live sky. ${planets.map((p) => `${p.planet} in ${p.sign} at ${Math.floor(p.degreeInSign)} degrees`).join('. ')}.`}>
-      <Canvas dpr={[1, dpr]} camera={{ fov: 66, near: 0.1, far: 200, position: [0, 0, 0] }} gl={{ antialias: false, alpha: true, powerPreference: 'high-performance' }}>
+      <Canvas dpr={[1, dpr]} camera={{ fov: 80, near: 0.1, far: 200, position: [0, 0, 0] }} gl={{ antialias: false, alpha: true, powerPreference: 'high-performance' }}>
         <PerformanceMonitor onDecline={() => setDpr(1)} />
         <Rig planets={planets} hours={hours} baseTime={base} lat={place.lat} lon={place.lon} hover={hover} onHover={(p) => { setHover(p); onHover?.(p); }} />
       </Canvas>
