@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.next/
+.env
+.env.*
+!.env.example
+*.log
+/media/
+.dbpass.local
+seed-credentials.local.txt

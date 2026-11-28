@@ -1,0 +1,4 @@
+{ "compilerOptions": { "module": "commonjs", "target": "ES2022", "declaration": false, "removeComments": true,
+  "emitDecoratorMetadata": true, "experimentalDecorators": true, "allowSyntheticDefaultImports": true, "esModuleInterop": true,
+  "sourceMap": false, "outDir": "./dist", "baseUrl": "./", "incremental": true, "skipLibCheck": true, "strict": false,
+  "strictNullChecks": true, "noImplicitAny": false, "resolveJsonModule": true }, "include": ["src"] }

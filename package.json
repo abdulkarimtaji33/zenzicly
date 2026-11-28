@@ -1,0 +1,2 @@
+{ "name": "zenzicly", "private": true, "version": "0.1.0",
+  "scripts": { "api": "npm --prefix apps/api run start:dev", "web": "npm --prefix apps/web run dev", "build": "npm --prefix apps/api run build && npm --prefix apps/web run build" } }
