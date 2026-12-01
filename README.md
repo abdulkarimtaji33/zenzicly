@@ -20,3 +20,6 @@ With no `STRIPE_SECRET_KEY` the checkout runs in test mode: orders are marked pa
 ## Cities
     INSERT INTO zenzicly.cities SELECT c.id,c.name,s.name,co.name,c.country_code,c.latitude,c.longitude,COALESCE(c.timezone,s.timezone),c.population
     FROM astrology.cities c JOIN astrology.states s ON s.id=c.state_id JOIN astrology.countries co ON co.id=c.country_id;
+
+## Redeploying web
+After extracting a new standalone build on the server, delete `.next/server/route-cache` before `pm2 restart zenzicly-web`, or old prerendered pages keep being served.
