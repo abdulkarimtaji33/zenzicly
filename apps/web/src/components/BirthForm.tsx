@@ -105,7 +105,7 @@ export default function BirthForm({ onSubmit, busy, initial, cta = 'Draw my char
     <form className="glass frame p-6 md:p-9 grid gap-7" onSubmit={(e) => { e.preventDefault(); if (ok) onSubmit({ name: name.trim() || 'Seeker', date, time, cityId: city!.id, place: city!.label, weightKg: weight }); }}>
       <div className="grid gap-5 sm:grid-cols-2">
         <div><label className="lbl" htmlFor="nm">Your name</label><input id="nm" className="input" value={name} onChange={(e) => setName(e.target.value)} placeholder="As you are known" maxLength={80} /></div>
-        <div><label className="lbl" htmlFor="dt">Date of birth</label><input id="dt" className="input mono" type="date" value={date} onChange={(e) => setDate(e.target.value)} min="1900-01-01" max={new Date().toISOString().slice(0, 10)} required /></div>
+        <div><label className="lbl" htmlFor="dt">Date of birth</label><DatePicker id="dt" value={date} onChange={setDate} label="Date of birth" /></div>
       </div>
       <TimeDial time={time} onChange={setTime} />
       <PlacePicker value={city} onPick={setCity} />
