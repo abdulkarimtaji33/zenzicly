@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 import { call } from '@/lib/client';
+import DatePicker from './DatePicker';
 
 export interface BirthValue { name: string; date: string; time: string; cityId?: number; place?: string; weightKg: number }
 
