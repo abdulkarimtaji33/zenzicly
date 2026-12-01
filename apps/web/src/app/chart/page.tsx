@@ -1,6 +1,6 @@
 'use client';
 import Link from 'next/link';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import BirthForm, { type BirthValue } from '@/components/BirthForm';
 import DiamondChart from '@/components/DiamondChart';
@@ -17,17 +17,17 @@ function Typed({ text, speed = 28 }: { text: string; speed?: number }) {
 }
 
 function DashaRiver({ periods }: { periods: any[] }) {
-  const total = periods.reduce((s, p) => s + p.years, 0);
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => { ref.current?.querySelector<HTMLElement>("[data-now]")?.scrollIntoView({ inline: "center", block: "nearest" }); }, [periods]);
   return (
-    <div className="scroll-x pb-3">
-      <div className="flex min-w-[900px] gap-1.5">
+    <div ref={ref} className="scroll-x pt-5 pb-4 -mx-1 px-1">
+      <div className="flex gap-3 w-max">
         {periods.map((p) => (
-          <div key={p.planet + p.startDate} className="relative rounded-2xl border p-3" style={{ flex: p.years / total, minWidth: 60, borderColor: p.isCurrent ? PLANET_COLOR[p.planet] : 'var(--line)', background: p.isCurrent ? `linear-gradient(180deg, ${PLANET_COLOR[p.planet]}33, transparent)` : 'transparent', boxShadow: p.isCurrent ? `0 0 40px -8px ${PLANET_COLOR[p.planet]}` : 'none' }}>
-            {p.isCurrent && <div className="absolute -top-3 left-3 chip on !text-[10px]">you are here</div>}
-            <Glyph planet={p.planet} size={20} />
-            <div className="text-[14px] mt-1">{p.planet}</div>
-            <div className="mono text-[11px] text-dim">{p.startDate.slice(0, 4)}&ndash;{p.endDate.slice(0, 4)}</div>
-            <div className="mono text-[11px] text-dim">{p.years.toFixed(1)} yrs</div>
+          <div key={p.planet + p.startDate} data-now={p.isCurrent ? "1" : undefined} className="relative w-[138px] shrink-0 rounded-2xl border p-4" style={{ borderColor: p.isCurrent ? PLANET_COLOR[p.planet] : "var(--line)", background: p.isCurrent ? `linear-gradient(180deg, ${PLANET_COLOR[p.planet]}33, transparent)` : "transparent", boxShadow: p.isCurrent ? `0 0 40px -8px ${PLANET_COLOR[p.planet]}` : "none" }}>
+            {p.isCurrent && <span className="absolute -top-3 left-3 whitespace-nowrap rounded-full bg-accent px-2.5 py-0.5 mono text-[10px] font-semibold uppercase tracking-wider text-black">You are here</span>}
+            <div className="flex items-center gap-2"><Glyph planet={p.planet} size={22} /><span className="text-[16px]">{p.planet}</span></div>
+            <div className="mono mt-3 whitespace-nowrap text-[13px]">{p.startDate.slice(0, 4)} – {p.endDate.slice(0, 4)}</div>
+            <div className="mono whitespace-nowrap text-[12px] text-dim">{Number(p.years).toFixed(1)} years</div>
           </div>
         ))}
       </div>

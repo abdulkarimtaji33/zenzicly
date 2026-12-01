@@ -22,23 +22,23 @@ export default function DiamondChart({ lagnaSignIndex, planets, animate = true, 
       </g>
       <motion.polygon points="200,0 300,100 200,200 100,100" fill="var(--accent)" initial={{ opacity: 0 }} animate={{ opacity: [0, 0.22, 0.1] }} transition={{ delay: animate ? 3.4 : 0, duration: 2 }} />
       {Array.from({ length: 12 }, (_, i) => i + 1).map((h) => (
-        <text key={h} x={C[h][0] + (h === 1 || h === 7 ? 0 : h % 3 === 1 ? 0 : 0)} y={C[h][1] - (byHouse[h]?.length ? 20 : -4)} textAnchor="middle" fontSize="11" fill="var(--ink-dim)" className="mono">{signNo(h)}</text>
+        <text key={h} x={C[h][0] + (h === 1 || h === 7 ? 0 : h % 3 === 1 ? 0 : 0)} y={C[h][1] - (byHouse[h]?.length ? 20 : -4)} textAnchor="middle" fontSize="14" fill="var(--ink-dim)" className="mono">{signNo(h)}</text>
       ))}
       {planets.map((p, i) => {
         const same = byHouse[p.house];
         const idx = same.indexOf(p);
         const [cx, cy] = C[p.house];
         const cols = Math.min(2, same.length);
-        const ox = (idx % cols - (cols - 1) / 2) * 34, oy = Math.floor(idx / cols) * 22 - 4;
+        const ox = (idx % cols - (cols - 1) / 2) * 44, oy = Math.floor(idx / cols) * 30 - 6;
         return (
           <motion.g key={p.planet} initial={animate ? { x: 200 - (cx + ox), y: 200 - (cy + oy), opacity: 0, scale: 0.2 } : false} animate={{ x: 0, y: 0, opacity: 1, scale: 1 }}
             transition={{ delay: animate ? 1.6 + i * 0.18 : 0, duration: 1.1, ease: [0.22, 1, 0.36, 1] }}>
-            <text x={cx + ox} y={cy + oy + 6} textAnchor="middle" fontSize="19" fill={PLANET_COLOR[p.planet]} style={{ fontVariantEmoji: 'text' as never }}>{GLYPH[p.planet]}</text>
-            <text x={cx + ox + 13} y={cy + oy + 14} textAnchor="start" fontSize="8.5" fill="var(--ink-dim)" className="mono">{AB[p.planet]}{p.isRetrograde && p.planet !== 'Rahu' && p.planet !== 'Ketu' ? 'r' : ''}</text>
+            <text x={cx + ox} y={cy + oy + 6} textAnchor="middle" fontSize="26" fill={PLANET_COLOR[p.planet]} style={{ fontVariantEmoji: 'text' as never }}>{GLYPH[p.planet]}</text>
+            <text x={cx + ox + 15} y={cy + oy + 16} textAnchor="start" fontSize="12" fill="var(--ink-dim)" className="mono">{AB[p.planet]}{p.isRetrograde && p.planet !== 'Rahu' && p.planet !== 'Ketu' ? 'r' : ''}</text>
           </motion.g>
         );
       })}
-      <text x="200" y="30" textAnchor="middle" fontSize="9" letterSpacing="3" fill="var(--accent)" className="mono">ASC</text>
+      <text x="200" y="30" textAnchor="middle" fontSize="12" letterSpacing="3" fill="var(--accent)" className="mono">ASC</text>
     </svg>
   );
 }
